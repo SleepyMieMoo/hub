@@ -23,6 +23,9 @@ Needs [Node.js](https://nodejs.org). Double-click `Start Hub.bat`, which opens
 `http://localhost:4747`. The Setup page downloads ffmpeg, yt-dlp and the
 background-removal model into this folder on request.
 
+To have it always ready, run `Start Hub (background).vbs` at sign-in (for example
+from a Task Scheduler task). It starts Hub with no window and does not open the browser.
+
 ## Adding a tool
 
 Copy any file in `public/js/tools/`, give it a new `id`, and add it to
