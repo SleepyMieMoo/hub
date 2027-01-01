@@ -1,0 +1,9 @@
+# Big helper programs and the AI model: Hub downloads these itself (Setup page).
+bin/
+public/vendor/bg/model.onnx
+# Your own settings and test leftovers
+hub-config.json
+test-out/
+test-in/
+*.log
+node_modules/

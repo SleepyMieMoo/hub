@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hub",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server.js", "--out", "test-out"],
+      "port": 4747
+    },
+    {
+      "name": "hub-web",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4748", "--bind", "127.0.0.1", "--directory", "public"],
+      "port": 4748
+    }
+  ]
+}
