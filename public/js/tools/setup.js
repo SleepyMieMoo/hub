@@ -18,7 +18,7 @@ export default {
         h('section', { class: 'stack' },
           h('h2', { text: 'Web version' }),
           h('p', { text: 'Everything here runs inside your browser. Your text, pictures and PDFs are never uploaded anywhere.' }),
-          h('p', { class: 'muted', text: 'The audio and video converter and the link downloader only exist in the PC version of Hub, because they need programs that a web page cannot run.' }),
+          h('p', { class: 'muted', text: 'The audio and video converter, Compress, the link downloader and Phone Drop only exist in the PC version of Hub, because they need things a web page cannot do.' }),
           h('p', { class: 'muted small', text: 'Remove BG downloads the RMBG-1.4 model from huggingface.co the first time (about 44 MB). That model is free for personal, non-commercial use only.' })),
         h('section', { class: 'stack' },
           h('h2', { text: 'Shortcuts' }),

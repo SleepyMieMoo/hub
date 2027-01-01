@@ -1,6 +1,7 @@
 /* Hub — one stylesheet for the shell and every tool. */
 
 :root {
+  color-scheme: dark;
   --bg: #0e0f13;
   --panel: #15171d;
   --panel-2: #1c1f27;
@@ -21,6 +22,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #f5f5f8;
   --panel: #ffffff;
   --panel-2: #eff0f4;
@@ -116,6 +118,7 @@ kbd {
 .jump:hover { border-color: var(--accent); color: var(--text); }
 
 .nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; flex: 1; min-height: 0; }
+.nav { scrollbar-width: thin; }
 .nav-group { margin: 10px 8px 4px; }
 
 .nav-item {
@@ -413,3 +416,22 @@ input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px;
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- colours, QR codes, phone drop ---------- */
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.swatch-btn {
+  min-width: 76px; height: 40px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 9px;
+  font: 12px/1 var(--mono); cursor: pointer;
+}
+.swatch-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.pick-stage { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; }
+.pick-canvas {
+  max-width: 100%; max-height: 62vh; border-radius: 10px; cursor: crosshair; display: block;
+  background: repeating-conic-gradient(#8884 0% 25%, transparent 0% 50%) 0 0 / 20px 20px;
+}
+.pick-stage .pick-loupe { position: absolute; border-radius: 50%; border: 3px solid var(--panel); box-shadow: var(--shadow); pointer-events: none; }
+.qr-stage { display: grid; place-items: center; min-height: 180px; }
+.qr-view { width: min(280px, 100%); height: auto; border-radius: 10px; image-rendering: pixelated; }
+.drop-live { display: grid; gap: 24px; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: center; }
+@media (max-width: 620px) { .drop-live { grid-template-columns: 1fr; justify-items: center; } }

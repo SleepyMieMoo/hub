@@ -1,7 +1,8 @@
 // Hub — a tiny local server for your personal tool hub.
 // No dependencies: run it with `node server.js` (or double-click "Start Hub.bat").
 // It only listens on this computer (127.0.0.1) and only answers requests that
-// come from the Hub page itself.
+// come from the Hub page itself. Phone Drop (lib/drop.js) is the one exception: while
+// you have it switched on, it opens a separate, very small server to your Wi-Fi.
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -13,6 +14,7 @@ const jobs = require('./lib/jobs');
 const tools = require('./lib/tools');
 const media = require('./lib/media');
 const grab = require('./lib/grab');
+const drop = require('./lib/drop');
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes('--' + name);
@@ -226,6 +228,29 @@ async function api(req, res, url) {
     return send(res, 200, jobs.view(job));
   }
 
+  if (route === 'POST /api/media/compress') {
+    const body = await readJson(req);
+    const up = uploads.get(String(body.uploadId || ''));
+    if (!up) throw new HttpError(404, 'That file is no longer loaded — add it again.');
+    up.at = Date.now();
+    return send(res, 200, jobs.view(await media.compress(up, body, outDir())));
+  }
+
+  if (route === 'GET /api/drop') return send(res, 200, drop.view());
+  if (route === 'POST /api/drop/start') {
+    const body = await readJson(req);
+    return send(res, 200, await drop.start({ ip: String(body.ip || ''), folder: path.join(outDir(), 'Phone Drop'), work: WORK }));
+  }
+  if (route === 'POST /api/drop/stop') { await drop.stop(null); return send(res, 200, drop.view()); }
+  if (route === 'POST /api/drop/add') return send(res, 200, await drop.offer(req, url.searchParams.get('name') || 'file'));
+  if (route === 'POST /api/drop/remove') { const body = await readJson(req); return send(res, 200, await drop.withdraw(String(body.id || ''))); }
+  if (route === 'POST /api/drop/folder') {
+    const folder = path.join(outDir(), 'Phone Drop');
+    await fs.promises.mkdir(folder, { recursive: true });
+    reveal(folder, false);
+    return send(res, 200, { ok: true });
+  }
+
   if (route === 'POST /api/grab/info') {
     const body = await readJson(req);
     return send(res, 200, await grab.info(body.url));
@@ -294,6 +319,7 @@ const server = http.createServer((req, res) => {
 
 function shutdown() {
   server.close();
+  drop.stop(null);
   fs.rmSync(WORK, { recursive: true, force: true });
   process.exit(0);
 }
@@ -317,6 +343,7 @@ server.listen(PORT, HOST, () => {
   console.log(`Hub is running at http://localhost:${PORT}  (Ctrl+C to stop)`);
   console.log(`Saving files to ${outDir()}`);
   if (flag('open')) openBrowser(`http://localhost:${PORT}`);
+  tools.status().catch(() => {}); // get the slow first check of ffmpeg and yt-dlp out of the way
 });
 
 process.on('SIGINT', shutdown);

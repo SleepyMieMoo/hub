@@ -11,8 +11,17 @@ import image from './image.js';
 import pdf from './pdf.js';
 import bg from './bg.js';
 import text from './text.js';
+import compress from './compress.js';
+import ocr from './ocr.js';
+import color from './color.js';
+import qr from './qr.js';
+import drop from './drop.js';
 import setup from './setup.js';
 import { HOSTED } from '../ui.js';
 
-// The converter and the link downloader need the helper on your PC, so the web version leaves them out.
-export const tools = HOSTED ? [fonts, emoji, text, image, bg, pdf, setup] : [fonts, emoji, text, media, grab, image, bg, pdf, setup];
+// These need the helper on your PC, so the web version leaves them out.
+const PC_ONLY = [media, grab, compress, drop];
+
+// New tools go at the end of their group, so the Alt+number shortcuts you know stay put.
+const all = [fonts, emoji, text, media, grab, image, bg, pdf, compress, ocr, color, qr, drop, setup];
+export const tools = HOSTED ? all.filter((t) => !PC_ONLY.includes(t)) : all;
